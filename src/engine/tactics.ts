@@ -1,0 +1,157 @@
+import { FormationId, PlayStyle, Position } from '../data/types';
+
+export interface FormationSlot {
+  role: Position;
+  // Normalized anchor in attacking +X direction:
+  // x in [-0.95 (own goal) .. +0.75 (opp box)], z in [-0.85 (left wing) .. +0.85 (right wing)]
+  x: number;
+  z: number;
+}
+
+export const FORMATIONS: Record<FormationId, FormationSlot[]> = {
+  '4-3-3': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'RB', x: -0.56, z: 0.68 },
+    { role: 'CB', x: -0.64, z: 0.24 },
+    { role: 'CB', x: -0.64, z: -0.24 },
+    { role: 'LB', x: -0.56, z: -0.68 },
+    { role: 'CDM', x: -0.24, z: 0 },
+    { role: 'CM', x: -0.02, z: 0.36 },
+    { role: 'CAM', x: 0.08, z: -0.34 },
+    { role: 'RW', x: 0.48, z: 0.65 },
+    { role: 'ST', x: 0.62, z: 0 },
+    { role: 'LW', x: 0.48, z: -0.65 },
+  ],
+  '4-4-2': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'RB', x: -0.58, z: 0.68 },
+    { role: 'CB', x: -0.66, z: 0.23 },
+    { role: 'CB', x: -0.66, z: -0.23 },
+    { role: 'LB', x: -0.58, z: -0.68 },
+    { role: 'RW', x: -0.02, z: 0.68 },
+    { role: 'CDM', x: -0.16, z: 0.22 },
+    { role: 'CM', x: -0.12, z: -0.22 },
+    { role: 'LW', x: -0.02, z: -0.68 },
+    { role: 'ST', x: 0.54, z: 0.22 },
+    { role: 'ST', x: 0.54, z: -0.22 },
+  ],
+  '4-2-3-1': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'RB', x: -0.56, z: 0.68 },
+    { role: 'CB', x: -0.65, z: 0.24 },
+    { role: 'CB', x: -0.65, z: -0.24 },
+    { role: 'LB', x: -0.56, z: -0.68 },
+    { role: 'CDM', x: -0.28, z: 0.25 },
+    { role: 'CDM', x: -0.28, z: -0.25 },
+    { role: 'CAM', x: 0.22, z: 0 },
+    { role: 'RW', x: 0.26, z: 0.65 },
+    { role: 'ST', x: 0.62, z: 0 },
+    { role: 'LW', x: 0.26, z: -0.65 },
+  ],
+  '3-5-2': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'CB', x: -0.64, z: 0.44 },
+    { role: 'CB', x: -0.68, z: 0 },
+    { role: 'CB', x: -0.64, z: -0.44 },
+    { role: 'RB', x: -0.06, z: 0.74 },
+    { role: 'CDM', x: -0.26, z: 0 },
+    { role: 'CM', x: 0.04, z: 0.3 },
+    { role: 'CAM', x: 0.08, z: -0.3 },
+    { role: 'LB', x: -0.06, z: -0.74 },
+    { role: 'ST', x: 0.56, z: 0.24 },
+    { role: 'ST', x: 0.56, z: -0.24 },
+  ],
+  '5-3-2': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'RB', x: -0.46, z: 0.74 },
+    { role: 'CB', x: -0.66, z: 0.36 },
+    { role: 'CB', x: -0.70, z: 0 },
+    { role: 'CB', x: -0.66, z: -0.36 },
+    { role: 'LB', x: -0.46, z: -0.74 },
+    { role: 'CDM', x: -0.20, z: 0 },
+    { role: 'CM', x: 0.02, z: 0.35 },
+    { role: 'CM', x: 0.02, z: -0.35 },
+    { role: 'ST', x: 0.54, z: 0.25 },
+    { role: 'ST', x: 0.54, z: -0.25 },
+  ],
+  '4-1-2-1-2': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'RB', x: -0.56, z: 0.68 },
+    { role: 'CB', x: -0.65, z: 0.24 },
+    { role: 'CB', x: -0.65, z: -0.24 },
+    { role: 'LB', x: -0.56, z: -0.68 },
+    { role: 'CDM', x: -0.32, z: 0 },
+    { role: 'CM', x: -0.04, z: 0.44 },
+    { role: 'CM', x: -0.04, z: -0.44 },
+    { role: 'CAM', x: 0.24, z: 0 },
+    { role: 'ST', x: 0.58, z: 0.25 },
+    { role: 'ST', x: 0.58, z: -0.25 },
+  ],
+  '3-4-3': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'CB', x: -0.64, z: 0.44 },
+    { role: 'CB', x: -0.68, z: 0 },
+    { role: 'CB', x: -0.64, z: -0.44 },
+    { role: 'RW', x: -0.06, z: 0.72 },
+    { role: 'CDM', x: -0.18, z: 0.22 },
+    { role: 'CM', x: -0.14, z: -0.22 },
+    { role: 'LW', x: -0.06, z: -0.72 },
+    { role: 'RW', x: 0.50, z: 0.62 },
+    { role: 'ST', x: 0.64, z: 0 },
+    { role: 'LW', x: 0.50, z: -0.62 },
+  ],
+  '4-5-1': [
+    { role: 'GK', x: -0.94, z: 0 },
+    { role: 'RB', x: -0.58, z: 0.68 },
+    { role: 'CB', x: -0.68, z: 0.24 },
+    { role: 'CB', x: -0.68, z: -0.24 },
+    { role: 'LB', x: -0.58, z: -0.68 },
+    { role: 'CDM', x: -0.30, z: 0 },
+    { role: 'CM', x: -0.10, z: 0.34 },
+    { role: 'CM', x: -0.10, z: -0.34 },
+    { role: 'RW', x: 0.14, z: 0.70 },
+    { role: 'LW', x: 0.14, z: -0.70 },
+    { role: 'ST', x: 0.58, z: 0 },
+  ],
+};
+
+export const PLAYSTYLE_MODIFIERS: Record<
+  PlayStyle,
+  { label: string; desc: string; lineHeight: number; pressIntensity: number; supportForward: number }
+> = {
+  balanced: {
+    label: 'Equilibrado',
+    desc: 'Linhas compactas e transição natural entre ataque e defesa.',
+    lineHeight: 0,
+    pressIntensity: 1.0,
+    supportForward: 1.0,
+  },
+  possession: {
+    label: 'Posse de Bola',
+    desc: 'Aproximação curta no meio-campo para tabelas e controle.',
+    lineHeight: 6,
+    pressIntensity: 1.12,
+    supportForward: 0.9,
+  },
+  counter: {
+    label: 'Contra-Ataque',
+    desc: 'Defesa protegida com arrancadas rápidas dos atacantes.',
+    lineHeight: -7,
+    pressIntensity: 0.85,
+    supportForward: 1.32,
+  },
+  high_press: {
+    label: 'Pressão Alta',
+    desc: 'Marcação adiantada para roubar a bola no campo rival (consome mais vigor).',
+    lineHeight: 11,
+    pressIntensity: 1.35,
+    supportForward: 1.18,
+  },
+  park_the_bus: {
+    label: 'Retranca',
+    desc: 'Bloco baixo fechado protegendo a área.',
+    lineHeight: -13,
+    pressIntensity: 0.72,
+    supportForward: 0.68,
+  },
+};
